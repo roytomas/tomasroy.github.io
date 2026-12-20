@@ -159,39 +159,23 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.13);
   border-radius: 4px;
-  background: linear-gradient(145deg, #15304f 0%, #0b1a2d 58%, #091422 100%);
+  background: #15304f;
   box-shadow: 0 35px 70px rgba(0,0,0,.25);
 }
-.portrait-grid {
+.portrait-image {
   position: absolute;
   inset: 0;
-  opacity: .18;
-  background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
-  background-size: 38px 38px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
 }
-.portrait-card::before {
+.portrait-card::after {
   content: "";
   position: absolute;
-  width: 260px;
-  height: 260px;
-  border: 1px solid rgba(180,205,244,.18);
-  border-radius: 50%;
-  left: 65px;
-  top: 72px;
-  box-shadow: 0 0 0 42px rgba(180,205,244,.025), 0 0 0 84px rgba(180,205,244,.018);
-}
-.initials {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  transform: translate(-50%, -50%);
-  font-family: "Manrope", sans-serif;
-  font-size: 122px;
-  font-weight: 800;
-  letter-spacing: -.12em;
-  color: rgba(235,243,255,.92);
-  text-shadow: 0 12px 35px rgba(0,0,0,.18);
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(7,17,31,.78));
+  pointer-events: none;
 }
 .status-chip {
   position: absolute;
@@ -202,6 +186,11 @@ a { color: inherit; text-decoration: none; }
   gap: 8px;
   color: #cbd7e7;
   font-size: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(7,17,31,.72);
+  backdrop-filter: blur(8px);
 }
 .status-chip span {
   width: 6px; height: 6px;
@@ -210,6 +199,7 @@ a { color: inherit; text-decoration: none; }
 }
 .role-chip {
   position: absolute;
+  z-index: 1;
   left: 24px;
   right: 24px;
   bottom: 22px;
@@ -218,6 +208,8 @@ a { color: inherit; text-decoration: none; }
   align-items: flex-end;
   border-top: 1px solid rgba(255,255,255,.12);
   padding-top: 16px;
+  padding-bottom: 4px;
+  text-shadow: 0 1px 5px rgba(0,0,0,.35);
 }
 .role-chip small { color: #8797aa; }
 .role-chip strong { font-size: 13px; }
